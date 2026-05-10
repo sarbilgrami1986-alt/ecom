@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fast, responsive ecommerce storefront built with HTML, CSS, and JavaScript for Netlify."
+    />
+    <title>Urban Cart</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Urban Cart home">
+        <span class="brand-mark">UC</span>
+        <span>Urban Cart</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#products">Shop</a>
+        <a href="#deals">Deals</a>
+        <a href="#checkout">Checkout</a>
+      </nav>
+
+      <button class="cart-button" type="button" data-cart-open aria-label="Open cart">
+        <span class="cart-icon" aria-hidden="true">Bag</span>
+        <span class="cart-count" data-cart-count>0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Spring essentials</p>
+          <h1 id="hero-title">Everyday gear with sharp design and practical pricing.</h1>
+          <p class="hero-copy">
+            Shop curated tech, home, travel, and style products with a clean cart
+            flow ready for static Netlify hosting.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#products">Shop products</a>
+            <a class="button secondary" href="#deals">View offers</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Store benefits">
+        <div>
+          <strong>Free shipping</strong>
+          <span>Orders over $75</span>
+        </div>
+        <div>
+          <strong>Secure checkout</strong>
+          <span>Local demo flow</span>
+        </div>
+        <div>
+          <strong>Easy returns</strong>
+          <span>30 day window</span>
+        </div>
+      </section>
+
+      <section class="section-heading" id="deals">
+        <p class="eyebrow">Featured deal</p>
+        <h2>Build a better desk setup</h2>
+        <p>
+          Save on accessories and tools selected for focused work, daily travel,
+          and compact homes.
+        </p>
+      </section>
+
+      <section class="deal-grid" aria-label="Featured promotions">
+        <article class="deal-panel large">
+          <div>
+            <p class="eyebrow">Bundle and save</p>
+            <h3>Workspace upgrade kit</h3>
+            <p>Desk lamp, wireless charger, and organizer essentials.</p>
+          </div>
+          <button class="button light" type="button" data-category-jump="Office">
+            Shop office
+          </button>
+        </article>
+        <article class="deal-panel compact">
+          <p class="eyebrow">New arrivals</p>
+          <h3>Travel ready</h3>
+          <button class="link-button" type="button" data-category-jump="Travel">
+            Explore
+          </button>
+        </article>
+        <article class="deal-panel compact accent">
+          <p class="eyebrow">Limited</p>
+          <h3>Audio picks</h3>
+          <button class="link-button" type="button" data-category-jump="Tech">
+            Browse
+          </button>
+        </article>
+      </section>
+
+      <section class="shop-shell" id="products" aria-labelledby="products-title">
+        <div class="shop-header">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2 id="products-title">Popular products</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search products</span>
+            <input
+              type="search"
+              placeholder="Search products"
+              autocomplete="off"
+              data-search
+            />
+          </label>
+        </div>
+
+        <div class="category-tabs" role="list" aria-label="Product categories" data-categories></div>
+        <div class="product-grid" data-products></div>
+        <p class="empty-state" data-empty hidden>No matching products found.</p>
+      </section>
+
+      <section class="checkout-section" id="checkout" aria-labelledby="checkout-title">
+        <div>
+          <p class="eyebrow">Checkout</p>
+          <h2 id="checkout-title">Demo order summary</h2>
+          <p>
+            This static checkout preview is ready to connect to Netlify Forms,
+            serverless functions, or a payment provider when you need live orders.
+          </p>
+        </div>
+
+        <form class="checkout-form" name="checkout" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="checkout" />
+          <label>
+            Full name
+            <input name="name" type="text" placeholder="Alex Morgan" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" placeholder="alex@example.com" required />
+          </label>
+          <label>
+            Delivery address
+            <textarea name="address" rows="3" placeholder="Street, city, state" required></textarea>
+          </label>
+          <button class="button primary" type="submit">Submit order request</button>
+        </form>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+      <div class="cart-backdrop" data-cart-close></div>
+      <section class="cart-panel" aria-label="Shopping cart">
+        <div class="cart-top">
+          <div>
+            <p class="eyebrow">Your bag</p>
+            <h2>Cart</h2>
+          </div>
+          <button class="icon-button" type="button" data-cart-close aria-label="Close cart">X</button>
+        </div>
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-empty" data-cart-empty>Your cart is empty.</div>
+        <div class="cart-summary">
+          <div>
+            <span>Subtotal</span>
+            <strong data-subtotal>$0.00</strong>
+          </div>
+          <div>
+            <span>Shipping</span>
+            <strong data-shipping>$0.00</strong>
+          </div>
+          <div class="total-row">
+            <span>Total</span>
+            <strong data-total>$0.00</strong>
+          </div>
+          <a class="button primary full" href="#checkout" data-cart-close>Checkout</a>
+        </div>
+      </section>
+    </aside>
+
+    <script src="app.js"></script>
+  </body>
+</html>
